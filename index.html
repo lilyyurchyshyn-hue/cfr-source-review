@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CFR Source Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --bg:#f6f7f9; --ok:#16794c; --okbg:#e7f6ee; --bad:#b42318; --badbg:#fdecea; --mid:#c4550a; --midbg:#fff1e6; --hl:#fff1a8; --q:#ffd45c; --accent:#2457c5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg); height:100vh; height:100dvh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:16px; padding:10px 18px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; white-space:nowrap; }
+  .bar { flex:1; height:8px; background:var(--line); border-radius:4px; overflow:hidden; display:flex; max-width:420px; }
+  .bar i { display:block; height:100%; } .bar .a { background:var(--ok); } .bar .i { background:var(--mid); } .bar .r { background:var(--bad); }
+  .stat { color:var(--muted); font-size:13px; white-space:nowrap; }
+  header .sp { flex:1; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  button:hover { border-color:#c5cad3; }
+  select { font:inherit; border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:#fff; }
+  main { flex:1; display:grid; grid-template-columns: minmax(420px, 44%) 1fr; min-height:0; }
+  .left { display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--line); background:#fff; }
+  .nav { display:flex; align-items:center; gap:8px; padding:10px 18px; border-bottom:1px solid var(--line); }
+  .nav .pos { color:var(--muted); font-size:13px; flex:1; text-align:center; }
+  .doc { padding:16px 22px 8px; }
+  .doc .id { font-size:12px; color:var(--muted); letter-spacing:.02em; }
+  .doc h2 { font-size:18px; margin:2px 0 6px; line-height:1.3; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:var(--bg); color:var(--muted); margin-right:6px; }
+  .tag.cited { background:#eef3ff; color:var(--accent); }
+  .passage { flex:1; overflow:auto; margin:6px 22px 0; padding:16px 18px; background:#fbfbfc; border:1px solid var(--line); border-radius:10px; white-space:pre-wrap; font:15px/1.65 Georgia,'Times New Roman',serif; }
+  .passage mark { background:var(--hl); padding:0 1px; border-radius:2px; }
+  .passage mark.q { background:var(--q); }
+  .passage .more { display:block; width:100%; margin:4px 0; padding:5px 10px; font:13px system-ui,-apple-system,Segoe UI,sans-serif; color:var(--accent); background:#fff; border:1px dashed var(--line); border-radius:8px; cursor:pointer; white-space:normal; }
+  .passage .more:hover { border-color:var(--accent); }
+  .statebar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:8px 18px; border-bottom:1px solid var(--line); background:#fafbfc; font:13px system-ui,-apple-system,Segoe UI,sans-serif; }
+  .statebar .sn { font-weight:600; margin-right:4px; }
+  .statebar .dc { border:1px solid var(--line); background:#fff; border-radius:12px; padding:2px 9px; font-size:12px; cursor:pointer; }
+  .statebar .dc.cur { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600; }
+  .statebar .dc.s { background:var(--okbg); color:var(--ok); } .statebar .dc.i { background:var(--midbg); color:var(--mid); } .statebar .dc.r { background:var(--badbg); color:var(--bad); }
+  .statebar .jump { margin-left:auto; display:flex; gap:6px; } .statebar .jump button { font-size:12px; padding:3px 9px; }
+  .citebar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 22px 0; font-size:12px; color:var(--muted); }
+  .citebar button { font-size:12px; padding:4px 10px; }
+  .citebar .ext { color:var(--accent); font-weight:600; }
+  @media (max-width:760px) { .citebar { margin:6px 14px 0; } .citebar button { font-size:14px; padding:7px 12px; } }
+  .how { margin:6px 22px 0; font-size:12px; color:var(--muted); }
+  .decide { padding:14px 22px 18px; border-top:1px solid var(--line); margin-top:12px; }
+  .btns { display:flex; gap:10px; }
+  .btns button { flex:1; padding:12px; font-size:16px; font-weight:600; border-width:2px; }
+  .acc { color:var(--ok); border-color:#b7e3ca; } .acc.on, .acc:hover { background:var(--okbg); border-color:var(--ok); }
+  .ins { color:var(--mid); border-color:#f6c9a8; } .ins.on, .ins:hover { background:var(--midbg); border-color:var(--mid); }
+  .rej { color:var(--bad); border-color:#f3c1bc; } .rej.on, .rej:hover { background:var(--badbg); border-color:var(--bad); }
+  textarea { width:100%; margin-top:10px; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-height:64px; display:none; }
+  textarea.show { display:block; }
+  .done { font-size:13px; margin-top:8px; min-height:20px; }
+  .done.s { color:var(--ok); } .done.i { color:var(--mid); } .done.r { color:var(--bad); }
+  .refcheck { margin:10px 22px 0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:13px; }
+  .right .refcheck { margin:8px 14px; flex:none; }
+  .refcheck h3 { font-size:13px; margin:0 0 6px; display:flex; gap:8px; align-items:baseline; }
+  .refcheck h3 small { color:var(--muted); font-weight:400; }
+  .refrow { display:grid; grid-template-columns:76px 1fr auto; gap:4px 10px; align-items:start; padding:6px 0; border-top:1px solid var(--line); }
+  .refrow:first-of-type { border-top:0; }
+  .refrow .lab { font-weight:600; padding-top:2px; }
+  .refrow .val { min-width:0; overflow-wrap:anywhere; }
+  .refrow .val a { color:var(--accent); }
+  .refrow .meta { color:var(--muted); font-size:12px; margin-top:2px; }
+  .refrow .apa { font-family:Georgia,'Times New Roman',serif; font-size:14px; white-space:pre-line; }
+  .refrow .decide-note { margin:4px 0; padding:6px 8px; background:var(--midbg); color:var(--mid); border-radius:6px; font-size:12.5px; }
+  .refrow details { font-size:12px; color:var(--muted); margin-top:2px; } .refrow summary { cursor:pointer; }
+  .refrow .none { color:var(--mid); }
+  .vp { display:flex; gap:6px; }
+  .vp button { font-size:12px; padding:4px 10px; font-weight:600; border-width:2px; }
+  .vp .v { color:var(--ok); border-color:#b7e3ca; } .vp .v.on, .vp .v:hover { background:var(--okbg); border-color:var(--ok); }
+  .vp .p { color:var(--bad); border-color:#f3c1bc; } .vp .p.on, .vp .p:hover { background:var(--badbg); border-color:var(--bad); }
+  #refnote { min-height:48px; margin-top:6px; }
+  .refsave { display:none; margin-top:6px; gap:8px; align-items:center; } .refsave.show { display:flex; }
+  .refdone { font-size:12px; margin-top:6px; color:var(--muted); min-height:16px; }
+  .refdone.ok { color:var(--ok); } .refdone.bad { color:var(--bad); }
+  .right { display:flex; flex-direction:column; min-height:0; }
+  .right .links { padding:8px 14px; font-size:13px; background:#fff; border-bottom:1px solid var(--line); display:flex; gap:16px; }
+  .right a { color:var(--accent); }
+  iframe { flex:1; width:100%; border:0; background:#fff; }
+  .nofile { padding:40px; color:var(--muted); }
+  dialog { border:0; border-radius:12px; padding:24px 26px; width:min(600px,94vw); max-height:92vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  dialog h3 { margin:0 0 6px; } dialog p { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  dialog input { width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; }
+  dialog .row { display:flex; justify-content:flex-end; margin-top:14px; }
+  dialog .q { display:block; font-weight:600; margin:14px 0 6px; }
+  dialog .opt { display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:6px; cursor:pointer; }
+  dialog .opt small { display:block; color:var(--muted); }
+  dialog .opt input { width:auto; margin-top:4px; }
+  .states { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:2px 10px; font-size:13px; max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .states label { display:flex; gap:6px; align-items:center; cursor:pointer; } .states input { width:auto; }
+  .states .all { grid-column:1 / -1; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:4px; margin-bottom:4px; }
+  #setupmsg { color:var(--bad); font-size:13px; min-height:18px; margin-top:6px; }
+  .refs-mode .decide, .refs-mode .citebar, .refs-mode .how { display:none; }
+  .refs-mode .refcheck { border-color:var(--accent); }
+  .refs-mode .refcheck h3 small { display:none; }
+  .refs-mode .passage { display:none; }
+  .refs-mode .refcheck { flex:1; overflow:auto; margin-bottom:14px; font-size:14px; }
+  .refs-mode .refrow { grid-template-columns:1fr; gap:6px; padding:10px 0; }
+  .refs-mode .refrow .apa { font-size:15px; }
+  .refs-mode .vp button { font-size:14px; padding:7px 16px; }
+  .vp.na button { display:none; }
+  .refsteps { color:var(--muted); font-size:12.5px; margin:0 0 6px; }
+  .tag.newer { background:var(--midbg); color:var(--mid); font-weight:600; }
+  .skipnote { padding:6px 0; color:var(--mid); }
+  .primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  kbd { font:12px ui-monospace,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; background:#fff; }
+  .keys { color:var(--muted); font-size:12px; margin-top:8px; }
+  .undo { border:0; background:none; color:var(--accent); padding:0 4px; font-size:13px; text-decoration:underline; }
+  .mobile-only { display:none; }
+  @media (max-width: 760px) {
+    body { font-size:16px; }
+    header { flex-wrap:wrap; gap:6px 10px; padding:8px 12px calc(6px) 12px; padding-top:calc(8px + env(safe-area-inset-top)); }
+    header h1 { font-size:15px; }
+    header .sp, #who, #export { display:none; }
+    #setup { font-size:13px; padding:4px 8px; }
+    .bar { order:10; flex-basis:100%; max-width:none; height:6px; }
+    .stat { font-size:12px; }
+    #sync { order:11; flex-basis:100%; white-space:normal; }
+    #filter { margin-left:auto; font-size:14px; padding:4px 6px; }
+    body { overflow-x:hidden; }
+    main { display:flex; flex-direction:column; min-width:0; }
+    .left, .passage { min-width:0; }
+    .passage { overflow-wrap:anywhere; }
+    .right { display:none; }
+    .left { flex:1; border-right:0; }
+    .nav { padding:6px 12px; }
+    .nav button { padding:6px 10px; }
+    .doc { padding:10px 14px 4px; }
+    .doc h2 { font-size:16px; }
+    .passage { margin:6px 10px 0; padding:12px 14px; font-size:16px; line-height:1.6; -webkit-overflow-scrolling:touch; }
+    .how { margin:4px 14px 0; }
+    .refcheck { margin:8px 10px 0; }
+    .refrow { grid-template-columns:1fr; }
+    .vp button { font-size:14px; padding:7px 14px; }
+    .decide { margin-top:6px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; box-shadow:0 -4px 12px rgba(0,0,0,.04); }
+    .btns button { padding:14px; font-size:17px; }
+    textarea, dialog input { font-size:16px; }
+    .keys .k { display:none; }
+    .mobile-only { display:inline-flex; }
+    #swipehint { display:block !important; }
+    .keys { margin-top:6px; font-size:11.5px; }
+    .mlinks { gap:8px; margin-top:8px; flex-wrap:wrap; }
+    .mlinks a { font-size:14px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; color:var(--accent); text-decoration:none; background:#fff; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CFR Source Review</h1>
+  <div class="bar"><i class="a" id="pa"></i><i class="i" id="pi"></i><i class="r" id="pr"></i></div>
+  <span class="stat" id="stat"></span>
+  <span class="sp"></span>
+  <select id="filter" title="Which documents to show">
+    <option value="todo">Not yet reviewed by me</option>
+    <option value="all">All documents</option>
+    <option value="rejected">I marked insufficient or rejected</option>
+    <option value="reftodo">Link and reference not yet checked by me</option>
+  </select>
+  <span class="stat" id="sync"></span>
+  <span class="stat" id="who"></span>
+  <button id="setup" title="Change your name, task or states">Setup</button>
+  <button id="export" title="Save your reviews to a file to send to the project lead">Export my reviews</button>
+</header>
+<main>
+  <section class="left">
+    <div class="nav">
+      <button id="prev" title="Previous (←)">← Prev</button>
+      <span class="pos" id="pos"></span>
+      <button id="next" title="Next (→)">Next →</button>
+    </div>
+    <div class="statebar" id="statebar"></div>
+    <div class="doc">
+      <div class="id" id="did"></div>
+      <h2 id="title"></h2>
+      <div id="tags"></div>
+      <div class="mlinks mobile-only" id="mlinks"></div>
+    </div>
+    <div class="passage" id="passage"></div>
+    <div class="citebar" id="citebar">
+      <button type="button" id="citeAdd" title="Select text in the passage, then click to extend the cited (dark yellow) passage to cover it (H)">Highlight selection</button>
+      <button type="button" id="citeReset" title="Go back to the source report's passage">Reset</button>
+      <span id="citeInfo"></span>
+    </div>
+    <div class="how" id="how"></div>
+    <div class="refcheck" id="refcheck">
+      <h3 id="refhead">Link and reference check <small>saved separately from Sufficient / Insufficient / Reject</small></h3>
+      <p class="refsteps" id="refsteps">1. Click the link: does it open this same document? 2. Compare the reference with the document: author, date, title and link. Mark each one.</p>
+      <div class="skipnote" id="refskip" style="display:none"></div>
+      <div id="refbody">
+      <div class="refrow"><div class="lab">Link</div><div class="val" id="refLink"></div>
+        <div class="vp"><button type="button" class="v" id="linkV" title="The link opens this same document">✓ Verified</button><button type="button" class="p" id="linkP" title="Broken, moved, or a different document (add a note)">✕ Problem</button></div></div>
+      <div class="refrow"><div class="lab">Reference</div><div class="val" id="refApa"></div>
+        <div class="vp"><button type="button" class="v" id="apaV" title="Author, date, title and URL match the document">✓ Verified</button><button type="button" class="p" id="apaP" title="Something in the reference is wrong or missing (add a note)">✕ Problem</button></div></div>
+      <div class="refsave" id="refsave"><textarea id="refnote" class="show" placeholder="What is wrong? (required for Problem) e.g. link opens a newer edition; author should be ...; date is 2024, not n.d."></textarea></div>
+      <div class="refsave" id="refsavebtn"><button type="button" class="primary" id="refSend">Save check</button><span class="stat">⌘/Ctrl+Enter</span></div>
+      <div class="refdone" id="refdone"></div>
+      </div>
+    </div>
+    <div class="decide">
+      <div class="btns">
+        <button class="acc" id="acc" title="Sufficient (S)">✓ Sufficient</button>
+        <button class="ins" id="ins" title="Insufficient (I)">◐ Insufficient</button>
+        <button class="rej" id="rej" title="Reject (R)">✕ Reject</button>
+      </div>
+      <textarea id="comment" placeholder="Why? (required) — Insufficient: what is missing. Reject: e.g. wrong document, outdated version, not about returning home"></textarea>
+      <div class="done" id="done"></div>
+      <div class="keys"><span class="k"><kbd>S</kbd> sufficient · <kbd>I</kbd> insufficient · <kbd>R</kbd> reject (type comment, <kbd>⌘</kbd>+<kbd>Enter</kbd>) · <kbd>J</kbd>/<kbd>K</kbd> or <kbd>←</kbd><kbd>→</kbd> next/prev · <kbd>O</kbd> open file · <kbd>L</kbd> live page · <kbd>U</kbd> undo · <kbd>H</kbd> highlight selection · <kbd>[</kbd>/<kbd>]</kbd> previous/next state · <kbd>Esc</kbd> leave comment box<br></span><span class="mobile-only" style="display:none" id="swipehint">Swipe left/right to move between documents.</span><b>Sufficient</b>: an official, current source whose highlighted text sets out when a child may return home. <b>Insufficient</b>: the right kind of source, but it does not say enough (say what is missing). <b>Reject</b>: wrong, outdated or unofficial document. To cite more of it, select the text and click <i>Highlight selection</i>. <b>Link and reference</b>: open the link and compare the draft reference with the document; mark each Verified or Problem. This check is saved separately and does not count as a decision.</div>
+    </div>
+  </section>
+  <section class="right">
+    <div class="links" id="links"></div>
+    <div id="viewer" style="flex:1;display:flex;min-height:0"></div>
+  </section>
+</main>
+
+<dialog id="namebox">
+  <h3>Welcome to the CFR source review</h3>
+  <p>A few quick questions. This browser remembers your answers; change them any time with <b>Setup</b> at the top.</p>
+  <label class="q" for="name">1. Your name</label>
+  <input id="name" placeholder="Your name" autocomplete="name" autofocus>
+  <span class="q">2. What are you doing?</span>
+  <label class="opt"><input type="radio" name="task" value="refs"><span>Checking links and references<small>For each document: open its link and compare its reference with the document.</small></span></label>
+  <label class="opt"><input type="radio" name="task" value="review"><span>Reviewing documents<small>Decide whether each document is Sufficient, Insufficient or should be Rejected.</small></span></label>
+  <div id="dirq" style="display:none">
+  <span class="q">3. Where do you start?</span>
+  <label class="opt"><input type="radio" name="dir" value="az"><span>Start from A<small>Alabama first, working down the alphabet.</small></span></label>
+  <label class="opt"><input type="radio" name="dir" value="za"><span>Start from Z<small>Wyoming first, working up the alphabet. You'll meet your teammate in the middle.</small></span></label>
+  </div>
+  <div id="setupmsg"></div>
+  <div class="row"><button class="primary" id="nameok">Start</button></div>
+</dialog>
+
+<script src="Review_Tool_data.js"></script>
+<script>
+'use strict';
+const D = window.CFR_DATA, KEY = 'cfr_review_v2';
+// Team record: Google Apps Script relay that appends each review to the private GitHub repo.
+const RELAY = 'https://script.google.com/macros/s/AKfycbzqBrkFQ6qN3N257EQizphrju1tk_4dW6MDwWOfHR3quk7DV2y6PhxT07pxZDP1plT7/exec';
+const hashKey = (location.hash.match(/key=([^&]+)/) || [])[1];
+if (hashKey) { localStorage.setItem('cfr_team_key', decodeURIComponent(hashKey)); history.replaceState(null, '', location.pathname); }
+const TEAM_KEY = localStorage.getItem('cfr_team_key') || '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store = JSON.parse(localStorage.getItem(KEY) || '{"name":"","reviews":{}}');
+store.queue = store.queue || [];
+store.refs = store.refs || {};  // link and reference checks, kept apart from the decisions
+for (const r of Object.values(store.reviews)) if (r.decision === 'accept') r.decision = 'sufficient';  // reviews saved before the 3-button version
+let view = [], idx = 0;
+const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+const termRe = new RegExp('(' + D.terms.join('|') + ')', 'gi');
+
+// "Show more": reveal text before/after the excerpt in steps (more_before / more_after from the builder)
+const STEP = 1500;
+let shown = {id: null, before: 0, after: 0};
+function cutBefore(t, n) { if (n >= t.length) return t; const s = t.slice(t.length - n); const w = s.search(/\s/); return w >= 0 ? s.slice(w + 1) : s; }
+function cutAfter(t, n) { if (n >= t.length) return t; const s = t.slice(0, n); const w = s.lastIndexOf(' '); return w > 0 ? s.slice(0, w) : s; }
+function renderPassage(it) {
+  const P = $('passage');
+  if (!it.text) { P.innerHTML = '<i>No text could be extracted. Read the document on the right.</i>'; return; }
+  const mb = it.more_before || '', ma = it.more_after || '';
+  const pre = shown.before ? cutBefore(mb, shown.before) : '', post = shown.after ? cutAfter(ma, shown.after) : '';
+  const full = (pre ? pre + ' ' : '') + it.text + (post ? ' ' + post : '');
+  const up = pre.length < mb.length ? '<button type="button" class="more" data-dir="before">▲ Show more above</button>' : '';
+  const down = post.length < ma.length ? '<button type="button" class="more" data-dir="after">▼ Show more below</button>' : '';
+  shown.full = full;
+  const q = citeOf(it);
+  P.innerHTML = up + highlight(full, q) + down;
+  citeInfo(it, full, q);
+  P.querySelectorAll('.more').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const h = P.scrollHeight, top = P.scrollTop;
+    shown[b.dataset.dir] += STEP;
+    renderPassage(it);
+    // keep the text the reviewer was reading in place when adding above
+    P.scrollTop = b.dataset.dir === 'before' ? top + (P.scrollHeight - h) : top;
+  });
+}
+
+// Reviewer's citation: a draft while reviewing (store.cite), then saved with the review. Defaults to the report's quote.
+function citeOf(it) { return (store.cite || {})[it.id] ?? store.reviews[it.id]?.citation ?? it.quote ?? ''; }
+function citeInfo(it, full, q) {
+  const ext = q && q !== (it.quote || '');
+  const found = q ? !!locate(full, q) : false;
+  const words = q ? q.trim().split(/\s+/).length : 0;
+  $('citeReset').style.display = ext ? '' : 'none';
+  $('citeInfo').innerHTML = !q ? 'No cited passage. Select text and click Highlight selection to cite one.'
+    : (ext ? '<span class="ext">Citation extended by you</span> · ' : 'Citation from the source report · ') + words + ' words' + (found ? '' : ' (not in the visible text: use Show more)');
+}
+let lastSel = '';
+document.addEventListener('selectionchange', () => {
+  const sel = getSelection();
+  if (sel && sel.rangeCount && $('passage').contains(sel.anchorNode) && sel.toString().trim()) lastSel = sel.toString();
+});
+function citeAdd() {
+  const it = view[idx]; if (!it || !shown.full) return;
+  const sel = (getSelection()?.toString().trim() && $('passage').contains(getSelection().anchorNode)) ? getSelection().toString() : lastSel;
+  if (!sel.trim()) { $('citeInfo').textContent = 'First select (drag over) the text you want to cite in the passage.'; return; }
+  const full = shown.full, cur = citeOf(it);
+  const s = locate(full, sel), c = cur ? locate(full, cur) : null;
+  if (!s) { $('citeInfo').textContent = 'Could not match that selection; select within one block of text.'; return; }
+  const a = c ? Math.min(s[0], c[0]) : s[0], b = c ? Math.max(s[1], c[1]) : s[1];
+  store.cite = store.cite || {}; store.cite[it.id] = full.slice(a, b).replace(/\s+/g, ' ').trim(); save();
+  lastSel = ''; getSelection()?.removeAllRanges();
+  const P = $('passage'), top = P.scrollTop; renderPassage(it); P.scrollTop = top;
+  if (store.reviews[it.id]) $('done').innerHTML += ' <b>Citation changed: press Accept or Reject again to save it.</b>';
+}
+function citeReset() {
+  const it = view[idx]; if (!it) return;
+  store.cite = store.cite || {}; store.cite[it.id] = it.quote || ''; save();
+  const P = $('passage'), top = P.scrollTop; renderPassage(it); P.scrollTop = top;
+}
+
+function highlight(text, quote) {
+  // mark the cited quote (if found; whitespace and line breaks ignored) and every return-home term
+  let html;
+  const at = quote ? locate(text, quote) : null;
+  if (at) html = esc(text.slice(0, at[0])) + '\u0001' + esc(text.slice(at[0], at[1])) + '\u0002' + esc(text.slice(at[1]));
+  else html = esc(text);
+  html = html.replace(/[ \t]*\n[ \t]*/g, m => m.includes('\n\n') ? m : '\n');
+  html = html.replace(termRe, '<mark>$1</mark>');
+  html = html.replace('\u0001', '<mark class="q">').replace('\u0002', '</mark>');
+  // on narrow screens, re-flow lines the PDF broke mid-sentence (next line starts lowercase)
+  if (matchMedia('(max-width: 760px)').matches) html = html.replace(/([^\n.:;])\n(?=(?:<mark[^>]*>)?[a-z\u2019,])/g, '$1 ');
+  return html;
+}
+// text with whitespace runs collapsed to one space, plus a map back to positions in the original
+function squash(text) {
+  let norm = '', map = [], sp = false;
+  for (let i = 0; i < text.length; i++) {
+    if (/\s/.test(text[i])) { if (!sp && norm) { norm += ' '; map.push(i); } sp = true; }
+    else { norm += text[i]; map.push(i); sp = false; }
+  }
+  return {norm, map};
+}
+// [start, end) of quote inside text, or null
+function locate(text, quote) {
+  const {norm, map} = squash(text), q = quote.trim().replace(/\s+/g, ' ');
+  if (!q) return null;
+  let a = norm.indexOf(q), len = q.length;
+  if (a < 0) { a = norm.indexOf(q.slice(0, 60)); len = Math.min(q.length, norm.length - a); }
+  if (a < 0) return null;
+  return [map[a], map[Math.min(norm.length, a + len) - 1] + 1];
+}
+
+function build() {
+  const f = $('filter').value;
+  const dir = refsMode() && store.dir === 'za' ? -1 : 1;
+  view = mine().slice().sort((a, b) => dir * a.state.localeCompare(b.state) || (a.rank ?? 0) - (b.rank ?? 0)).filter(i => f === 'all' ? true : f === 'todo' ? !store.reviews[i.id] : f === 'reftodo' ? !(refsMode() ? teamDone(i.id) : refDone(i.id)) && !i.newer_edition : (store.reviews[i.id] && store.reviews[i.id].decision !== 'sufficient'));
+  if (idx >= view.length) idx = Math.max(0, view.length - 1);
+  show();
+}
+
+function progress() {
+  if (refsMode()) {
+    const docs = mine(), todo = docs.filter(x => !x.newer_edition), n = todo.length || 1;
+    const me = todo.filter(x => refDone(x.id)).length, team = todo.filter(x => teamDone(x.id)).length, skip = docs.length - todo.length;
+    $('pa').style.width = (100 * me / n) + '%'; $('pi').style.width = (100 * (team - me) / n) + '%'; $('pr').style.width = '0%';
+    $('stat').textContent = `${team} of ${todo.length} checked by the team (${me} by you) · ${todo.length - team} left` + (skip ? ` · ${skip} skipped (newer edition)` : '');
+    return;
+  }
+  const ids = new Set(D.items.map(i => i.id)), r = Object.entries(store.reviews).filter(([k]) => ids.has(k)).map(([, v]) => v), n = D.items.length;
+  const c = d => r.filter(x => x.decision === d).length, a = c('sufficient'), i = c('insufficient'), j = c('reject');
+  $('pa').style.width = (100 * a / n) + '%'; $('pi').style.width = (100 * i / n) + '%'; $('pr').style.width = (100 * j / n) + '%';
+  const states = [...new Set(D.items.map(x => x.state))], done = states.filter(st => D.items.filter(x => x.state === st).every(x => store.reviews[x.id])).length;
+  const rc = D.items.filter(x => refDone(x.id)).length;
+  $('stat').textContent = `${done} of ${states.length} states done · ${a + i + j} of ${n} documents · ${a} sufficient · ${i} insufficient · ${j} rejected · ${rc} links and references checked`;
+}
+function stateDocs(st) { return D.items.filter(x => x.state === st).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)); }
+function renderStatebar(it) {
+  const docs = stateDocs(it.state), k = docs.findIndex(x => x.id === it.id);
+  const cls = d => refsMode() ? (teamDone(d.id) ? 's' : '') : ({sufficient: 's', insufficient: 'i', reject: 'r'})[store.reviews[d.id]?.decision] || '';
+  $('statebar').innerHTML = `<span class="sn">${esc(it.state)}</span><span>document ${k + 1} of ${docs.length}</span>` +
+    docs.map(d => `<button type="button" class="dc ${cls(d)} ${d.id === it.id ? 'cur' : ''}" data-id="${esc(d.id)}" title="${esc(d.title)}">${esc(d.id)}${d.primary ? ' ★' : ''}</button>`).join('') +
+    '<span class="jump"><button type="button" id="stPrev" title="Previous state ([)">◀ State</button><button type="button" id="stNext" title="Next state (])">State ▶</button></span>';
+  $('statebar').querySelectorAll('.dc').forEach(b => b.onclick = () => jumpTo(b.dataset.id));
+  $('stPrev').onclick = () => goState(-1); $('stNext').onclick = () => goState(1);
+}
+function jumpTo(id) {
+  let k = view.findIndex(x => x.id === id);
+  if (k < 0) { $('filter').value = 'all'; build(); k = view.findIndex(x => x.id === id); }
+  if (k >= 0) { idx = k; show(); }
+}
+function goState(d) {
+  if (!view.length) return;
+  const cur = view[idx]?.state, states = [...new Set(view.map(x => x.state))];
+  const t = states[Math.max(0, Math.min(states.length - 1, states.indexOf(cur) + d))];
+  idx = view.findIndex(x => x.state === t); show();
+}
+function show() {
+  progress();
+  $('who').textContent = store.name ? 'Reviewer: ' + store.name : '';
+  const it = view[idx];
+  if (!it) {
+    $('pos').textContent = 'Nothing left in this list'; $('did').textContent = ''; $('title').textContent = refsMode() ? 'All links and references in your states are checked 🎉' : 'All done here 🎉';
+    $('tags').innerHTML = ''; $('passage').textContent = refsMode() ? 'Thank you! To look back at what you did, switch the list at the top to “All my documents”.' : 'Switch the list to “All documents” to look back, or click “Export my reviews”.';
+    $('how').textContent = ''; $('viewer').innerHTML = ''; $('links').innerHTML = ''; $('mlinks').innerHTML = ''; $('done').textContent = '';
+    $('statebar').innerHTML = ''; $('acc').disabled = $('ins').disabled = $('rej').disabled = true; $('refcheck').style.display = 'none'; return;
+  }
+  $('acc').disabled = $('ins').disabled = $('rej').disabled = false; pending = null;
+  $('pos').textContent = `${idx + 1} of ${view.length}`;
+  $('did').textContent = `${it.id} · ${it.state}${it.primary ? ' · primary source' : ''}`;
+  renderStatebar(it);
+  $('title').textContent = it.title;
+  $('tags').innerHTML = (it.newer_edition ? `<span class="tag newer">Newer edition found (${esc(it.newer_edition)}): skip for now</span>` : '') + (it.primary ? '<span class="tag cited">Primary source</span>' : '<span class="tag">Additional Tier 1 source</span>') + (it.cited ? '<span class="tag">Cited in source report</span>' : '') +
+    (it.tier ? `<span class="tag">Tier ${esc(it.tier)}</span>` : '') + (it.page ? `<span class="tag">Page ${it.page}</span>` : '');
+  shown = {id: it.id, before: 0, after: 0};
+  renderPassage(it);
+  $('passage').scrollTop = 0;
+  const m = $('passage').querySelector('mark.q') || $('passage').querySelector('mark');
+  if (m) m.scrollIntoView({block: 'center'});
+  $('how').textContent = it.how + (it.quote ? ' — the cited passage is shown in darker yellow.' : '');
+  const src = (it.view || it.file).split('/').map(encodeURIComponent).join('/');
+  $('links').innerHTML = `<a href="${src}" target="_blank">Open file in new tab</a>` + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Agency’s live page</a>` : '');
+  $('mlinks').innerHTML = `<a href="${src}${it.ext === 'pdf' && it.page ? '#page=' + it.page : ''}" target="_blank">📄 Open ${it.view ? 'highlighted ' : ''}${esc(it.ext.toUpperCase())}${it.page ? ' (p. ' + it.page + ')' : ''}</a>` + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Agency page</a>` : '');
+  if (it.ext === 'pdf') $('viewer').innerHTML = `<iframe src="${src}#page=${it.page || 1}" title="Document"></iframe>`;
+  else if (['htm', 'html', 'txt'].includes(it.ext)) $('viewer').innerHTML = `<iframe src="${src}" sandbox="" title="Document"></iframe>`;
+  else $('viewer').innerHTML = `<div class="nofile">This is a .${esc(it.ext)} file, which the browser can't display. Use “Open file in new tab” to open it in Word.</div>`;
+  const r = store.reviews[it.id];
+  $('acc').classList.toggle('on', r?.decision === 'sufficient');
+  $('ins').classList.toggle('on', r?.decision === 'insufficient');
+  $('rej').classList.toggle('on', r?.decision === 'reject');
+  $('comment').value = r?.comment || '';
+  $('comment').classList.toggle('show', !!r && r.decision !== 'sufficient');
+  $('done').className = 'done ' + (r ? {sufficient: 's', insufficient: 'i', reject: 'r'}[r.decision] : '');
+  $('done').innerHTML = r ? `${LABEL[r.decision]} by ${esc(r.reviewer)} on ${esc(r.date)}${r.citation_extended ? ' · citation extended' : ''} <button class="undo" id="undo">Undo</button>` : '';
+  if (r) $('undo').onclick = undo;
+  renderRef(it);
+}
+
+async function flush() {
+  if (!RELAY || !TEAM_KEY) { syncStatus(); return; }
+  while (store.queue.length) {
+    const rec = store.queue[0];
+    try {
+      const r = await fetch(RELAY, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({key: TEAM_KEY}, rec))});
+      const j = await r.json();
+      if (!j.ok) { syncStatus('Team record error: ' + j.error); return; }
+      store.queue.shift(); save();
+    } catch (e) { syncStatus('Offline: ' + store.queue.length + ' review(s) waiting to send'); return; }
+  }
+  syncStatus();
+}
+function syncStatus(msg) {
+  const el = $('sync');
+  if (!RELAY) el.textContent = 'Saved in this browser only (export to share)';
+  else if (!TEAM_KEY) el.textContent = 'Not sending: open the link with the team key';
+  else el.textContent = msg || (store.queue.length ? store.queue.length + ' waiting to send…' : 'All reviews sent to team record ✓');
+  el.style.color = msg || (RELAY && !TEAM_KEY) ? 'var(--bad)' : '';
+}
+function queue(id, r) { store.queue.push(Object.assign({id}, r)); save(); flush(); }
+
+function record(decision, comment = '') {
+  const it = view[idx];
+  const citation = citeOf(it);
+  store.reviews[it.id] = {decision, comment, reviewer: store.name, date: new Date().toISOString().slice(0, 10), file: it.file, sha256: it.sha256,
+                          citation, citation_extended: !!citation && citation !== (it.quote || '')};
+  if (store.cite) delete store.cite[it.id];
+  save(); queue(it.id, store.reviews[it.id]);
+  const wasTodo = $('filter').value === 'todo';
+  if (wasTodo) { view.splice(idx, 1); if (idx >= view.length) idx = Math.max(0, view.length - 1); show(); }
+  else { show(); setTimeout(() => go(1), 250); }
+}
+
+const LABEL = {sufficient: 'Sufficient', insufficient: 'Insufficient', reject: 'Rejected'};
+let pending = null;  // insufficient/reject waiting for its comment
+function sufficient() { if (view[idx]) record('sufficient'); }
+function needsComment(decision) {
+  const c = $('comment'), btn = decision === 'reject' ? $('rej') : $('ins');
+  if (pending !== decision || !c.classList.contains('show')) {
+    pending = decision; c.classList.add('show');
+    $('ins').classList.toggle('on', decision === 'insufficient'); $('rej').classList.toggle('on', decision === 'reject');
+    c.focus(); $('done').className = 'done ' + (decision === 'reject' ? 'r' : 'i');
+    $('done').textContent = `Add a comment, then press ${LABEL[decision].replace(/ed$/, '')} again (or ⌘/Ctrl+Enter).`; return;
+  }
+  if (!c.value.trim()) { c.focus(); $('done').textContent = 'A comment is required.'; return; }
+  record(decision, c.value.trim());
+}
+function insufficient() { if (view[idx]) needsComment('insufficient'); }
+function reject() { if (view[idx]) needsComment('reject'); }
+function go(d) { if (!view.length) return; idx = Math.max(0, Math.min(view.length - 1, idx + d)); show(); }
+
+function exportCsv() {
+  const rows = [['Document ID', 'State', 'Title', 'Decision', 'Comment', 'Reviewer', 'Date', 'File', 'SHA-256', 'Citation', 'Citation extended', 'Link check', 'Reference check', 'Link/reference note', 'Link/reference checked on']];
+  const cap = x => x ? x[0].toUpperCase() + x.slice(1) : '';
+  for (const it of D.items) {
+    const r = store.reviews[it.id], c = store.refs[it.id]; if (!r && !c) continue;
+    rows.push([it.id, it.state, it.title, r ? LABEL[r.decision] || r.decision : '', r?.comment || '', r?.reviewer || c?.reviewer || '', r?.date || '', r?.file || it.file, r?.sha256 || it.sha256, r?.citation || '', r ? (r.citation_extended ? 'Yes' : 'No') : '',
+               cap(c?.link), cap(c?.reference), c?.note || '', c?.date || '']);
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv'}));
+  a.download = `CFR_reviews_${(store.name || 'reviewer').replace(/\W+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+
+// ---- Link and reference check (separate from Sufficient / Insufficient / Reject) ----
+// store.refs[id] = {link, reference: 'verified' | 'problem', note, reviewer, date}. A check is done when both are marked.
+const refsMode = () => store.task === 'refs';
+const mine = () => D.items;
+// link and reference checks already saved by anyone on the team (from the sheet, no names); TEST rows count only for TEST
+let teamRefs = {};
+// reference versions: a check counts only for the reference text it was made against (apa_v from the builder).
+// Checks saved before versions existed (no apa_v) count while the text is unchanged since then (ref.legacy_ok).
+const ITEM = Object.fromEntries(D.items.map(x => [x.id, x]));
+const curV = id => ITEM[id]?.ref?.apa_v || '';
+const versionOk = (v, id) => (v || '') === curV(id) || (!v && ITEM[id]?.ref?.legacy_ok !== false);
+const freshRef = id => { const c = store.refs[id]; return c && versionOk(c.apa_v, id) ? c : null; };
+const staleRef = id => !!store.refs[id] && !freshRef(id);
+const teamFresh = id => { const t = teamRefs[id]; if (!t) return false; if (typeof t !== 'object') return ITEM[id]?.ref?.legacy_ok !== false; return (t.v || []).some(v => versionOk(v, id)); };
+const teamLink = id => { const t = teamRefs[id], c = store.refs[id]; return (c && c.link === 'verified') || (t && typeof t === 'object' && !!t.l); };
+const teamDone = id => refDone(id) || teamFresh(id);
+async function pullTeam() {
+  if (!RELAY || !TEAM_KEY) return;
+  try { const j = await (await fetch(RELAY + '?refs=1')).json(); if (j.ok) { teamRefs = Object.assign({}, j.refs || {}, (store.name || '').trim().toUpperCase() === 'TEST' ? j.refs_test || {} : {}); if (refsMode()) { const cur = view[idx]?.id; build(); const k = view.findIndex(x => x.id === cur); if (k >= 0 && cur) { idx = k; show(); } } } } catch (e) {}
+}
+const refDone = id => { const c = freshRef(id); return !!(c && c.link && c.reference); };
+let refDraft = null;  // marks being made on the current document, not yet saved
+// plain note for references the automatic checks could not settle (register column X says a person must decide or check)
+function personNote(R) {
+  const st = (R.apa_status || '').toLowerCase();
+  if (st.includes('disagree')) return '<div class="decide-note">Two automatic checks disagreed about this reference. Compare it closely with the document. If anything looks wrong or you are unsure, mark Problem and say what.</div>';
+  if (st.includes('could not be checked')) return '<div class="decide-note">This reference could not be checked automatically (for example, a scanned file). Compare it with the document yourself.</div>';
+  if (st.includes('person must')) return '<div class="decide-note">The automatic checks need a person here. Compare the reference closely with the document.</div>';
+  return '';
+}
+const apaHtml = t => esc(t).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+function renderRef(it) {
+  const R = it.ref || {}, c = freshRef(it.id);
+  $('refcheck').style.display = '';
+  refDraft = c ? {link: c.link, reference: c.reference, note: c.note || ''} : {link: '', reference: '', note: ''};
+  // the reference changed after an earlier check: keep a verified link, ask only for the reference again
+  const again = !c && (staleRef(it.id) || (!!teamRefs[it.id] && !teamFresh(it.id)));
+  if (again && teamLink(it.id)) refDraft.link = 'verified';
+  const url = R.current_link || R.original_link || it.link || '';
+  const moved = /^https?:/.test(R.original_link || '') && R.current_link && R.original_link !== R.current_link;
+  const byMate = !c && teamFresh(it.id);
+  $('refskip').style.display = it.newer_edition || byMate || again ? '' : 'none'; $('refbody').style.display = it.newer_edition ? 'none' : '';
+  $('refskip').textContent = it.newer_edition ? `A newer edition of this document was found (${it.newer_edition}). Skip it for now: the newer one will be added for checking.` : byMate ? 'A teammate already checked this one ✓ You can move on.' : again ? 'The reference was updated after the last check. Please check the reference again' + (refDraft.link === 'verified' ? ' (the link was already verified; change it only if it no longer works).' : '.') : '';
+  $('refLink').innerHTML = (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>` : '<span class="none">No link in the register</span>') +
+    (moved ? `<div class="meta">Original link: <a href="${esc(R.original_link)}" target="_blank" rel="noopener noreferrer">${esc(R.original_link)}</a></div>` : '') +
+    `<div class="meta">Automatic check: ${R.link_result ? esc(R.link_result) + (R.link_checked_on ? ' (' + esc(R.link_checked_on) + ')' : '') : 'not run yet'}. Open it and confirm it is this document.</div>`;
+  $('refApa').innerHTML = R.apa
+    ? `<div class="apa">${apaHtml(R.apa)}</div>${personNote(R)}<div class="meta">Draft reference: check it against the document${R.apa.includes('\n') ? ' (one reference per line; check each)' : ''}.</div>${R.agent_check ? `<details><summary>Automatic checker's note</summary>${esc(R.agent_check)}</details>` : ''}`
+    : `<span class="none">No draft reference yet.</span><div class="meta">Nothing to check here for now: just mark the link. The reference will be added later.</div>`;
+  const noApa = !R.apa;
+  $('apaV').parentNode.classList.toggle('na', noApa);
+  if (noApa && !c) refDraft.reference = 'na';
+  $('refnote').value = refDraft.note;
+  paintRef(it, c);
+}
+function paintRef(it, c) {
+  for (const [k, v, p] of [['link', 'linkV', 'linkP'], ['reference', 'apaV', 'apaP']]) {
+    $(v).classList.toggle('on', refDraft[k] === 'verified'); $(p).classList.toggle('on', refDraft[k] === 'problem');
+  }
+  const problem = refDraft.link === 'problem' || refDraft.reference === 'problem';
+  const changed = !c || c.link !== refDraft.link || c.reference !== refDraft.reference || (c.note || '') !== $('refnote').value.trim();
+  $('refsave').classList.toggle('show', problem);
+  $('refsavebtn').classList.toggle('show', problem && changed);
+  const D_ = $('refdone');
+  if (c) {
+    const word = x => x === 'verified' ? 'verified' : x === 'problem' ? 'problem' : x === 'na' ? 'not checked (no draft yet)' : 'not marked';
+    D_.className = 'refdone ' + (c.link === 'verified' && c.reference !== 'problem' ? 'ok' : (c.link === 'problem' || c.reference === 'problem') ? 'bad' : '');
+    D_.innerHTML = `Saved: link ${word(c.link)}, reference ${word(c.reference)} · ${esc(c.reviewer)} on ${esc(c.date)} <button class="undo" id="refUndo">Undo</button>` + (changed ? ' · <b>changed, not saved yet</b>' : '');
+    $('refUndo').onclick = refUndo;
+  } else {
+    D_.className = 'refdone';
+    D_.textContent = (refDraft.link || refDraft.reference) && refDraft.reference !== 'na' ? 'Mark both the link and the reference to save.' : '';
+  }
+}
+function refMark(k, val) {
+  const it = view[idx]; if (!it || !refDraft) return;
+  refDraft[k] = refDraft[k] === val && !freshRef(it.id) ? '' : val;
+  const problem = refDraft.link === 'problem' || refDraft.reference === 'problem';
+  if (problem) { paintRef(it, freshRef(it.id)); $('refnote').focus(); return; }
+  if (refDraft.link && refDraft.reference) refSave(); else paintRef(it, freshRef(it.id));
+}
+function refSave() {
+  const it = view[idx]; if (!it || !refDraft) return;
+  if (!refDraft.link || !refDraft.reference) { $('refdone').className = 'refdone bad'; $('refdone').textContent = 'Mark both the link and the reference first.'; return; }
+  const note = $('refnote').value.trim();
+  const problem = refDraft.link === 'problem' || refDraft.reference === 'problem';
+  if (problem && !note) { $('refnote').focus(); $('refdone').className = 'refdone bad'; $('refdone').textContent = 'A note is required for Problem.'; return; }
+  const rec = {link: refDraft.link, reference: refDraft.reference, note: problem ? note : '', reviewer: store.name, date: new Date().toISOString().slice(0, 10), apa_v: curV(it.id)};
+  store.refs[it.id] = rec; save();
+  queue(it.id, Object.assign({kind: 'refcheck', decision: 'refcheck', apa_v: curV(it.id)}, rec));
+  delete teamRefs[it.id];
+  if ($('filter').value === 'reftodo') {
+    $('refdone').className = 'refdone ok'; $('refdone').textContent = 'Saved ✓ Next document…';
+    setTimeout(() => { if (view[idx]?.id !== it.id) return; view.splice(idx, 1); if (idx >= view.length) idx = Math.max(0, view.length - 1); show(); }, 700);
+    progress(); return;
+  }
+  progress(); renderRef(it);
+}
+function refUndo() {
+  const it = view[idx]; if (!it || !freshRef(it.id)) return;
+  const v = store.refs[it.id].apa_v || '';
+  delete store.refs[it.id]; delete teamRefs[it.id]; save();
+  queue(it.id, {kind: 'refcheck', decision: 'refundo', reviewer: store.name, date: new Date().toISOString().slice(0, 10), apa_v: v});
+  progress(); renderRef(it);
+}
+// wide screens: put the check beside the document (top of the right pane) so the passage keeps its height
+const placeRef = () => { const wide = matchMedia('(min-width: 761px)').matches && !refsMode(); const host = wide ? document.querySelector('.right') : document.querySelector('.left'); const before = wide ? $('viewer') : document.querySelector('.decide'); if ($('refcheck').parentNode !== host || $('refcheck').nextElementSibling !== before) host.insertBefore($('refcheck'), before); };
+placeRef(); matchMedia('(min-width: 761px)').addEventListener('change', placeRef);
+$('linkV').onclick = () => refMark('link', 'verified'); $('linkP').onclick = () => refMark('link', 'problem');
+$('apaV').onclick = () => refMark('reference', 'verified'); $('apaP').onclick = () => refMark('reference', 'problem');
+$('refSend').onclick = refSave;
+$('refnote').addEventListener('input', () => view[idx] && paintRef(view[idx], freshRef(view[idx].id)));
+$('refnote').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); refSave(); } else if (e.key === 'Escape') e.target.blur(); });
+
+$('acc').onclick = sufficient; $('ins').onclick = insufficient; $('rej').onclick = reject;
+$('citeAdd').onclick = citeAdd; $('citeReset').onclick = citeReset;
+$('citeAdd').onmousedown = e => e.preventDefault();  // keep the text selection when clicking
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('filter').onchange = () => { idx = 0; build(); };
+$('export').onclick = exportCsv;
+$('comment').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); needsComment(pending || 'reject'); }
+  else if (e.key === 'Escape') { e.target.blur(); if (!store.reviews[view[idx]?.id]) { e.target.classList.remove('show'); $('ins').classList.remove('on'); $('rej').classList.remove('on'); pending = null; $('done').textContent = ''; } }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select') || $('namebox').open) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (refsMode() && 'sa1i2r3uh'.includes(k) && k.length === 1) return;  // decision keys are off while checking links and references
+  if (k === 's' || k === 'a' || k === '1') sufficient();
+  else if (k === 'i' || k === '2') { e.preventDefault(); insufficient(); }
+  else if (k === 'r' || k === '3') { e.preventDefault(); reject(); }
+  else if (k === 'arrowright' || k === 'j' || k === 'arrowdown') { e.preventDefault(); go(1); }
+  else if (k === 'arrowleft' || k === 'k' || k === 'arrowup') { e.preventDefault(); go(-1); }
+  else if (k === 'o') $('links').querySelector('a')?.click();
+  else if (k === 'l') $('links').querySelectorAll('a')[1]?.click();
+  else if (k === 'u') undo();
+  else if (k === 'h') citeAdd();
+  else if (e.key === ']') goState(1);
+  else if (e.key === '[') goState(-1);
+});
+function undo() {
+  if (!view[idx] || !store.reviews[view[idx].id]) return;
+  const id = view[idx].id; delete store.reviews[id]; save();
+  queue(id, {decision: 'undo', reviewer: store.name, date: new Date().toISOString().slice(0, 10)}); show();
+}
+// touch: swipe left = next, swipe right = previous (on the reading area only)
+let t0 = null;
+document.querySelector('.left').addEventListener('touchstart', e => { if (e.target.closest('textarea,button,a,select') || getSelection()?.toString()) return; t0 = {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()}; }, {passive: true});
+document.querySelector('.left').addEventListener('touchend', e => {
+  if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y, dt = Date.now() - t0.t; t0 = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy) && dt < 700) go(dx < 0 ? 1 : -1);
+}, {passive: true});
+// ---- Setup: name, task (links and references, or document review) and, for links, where to start ----
+// Kept in this browser only; nobody's assignment is written on the page.
+function openSetup() {
+  $('name').value = store.name || '';
+  document.querySelectorAll('input[name=task]').forEach(r => r.checked = r.value === (store.task || ''));
+  document.querySelectorAll('input[name=dir]').forEach(r => r.checked = r.value === (store.dir || ''));
+  $('dirq').style.display = store.task === 'refs' ? '' : 'none';
+  $('setupmsg').textContent = '';
+  $('namebox').showModal(); $('name').focus();
+}
+document.querySelectorAll('input[name=task]').forEach(r => r.onchange = () => { $('dirq').style.display = r.value === 'refs' && r.checked ? '' : 'none'; });
+function applySetup() {
+  document.body.classList.toggle('refs-mode', refsMode());
+  const f = $('filter'), opts = refsMode()
+    ? [['reftodo', 'Not checked yet'], ['all', 'All documents']]
+    : [['todo', 'Not yet reviewed by me'], ['all', 'All documents'], ['rejected', 'I marked insufficient or rejected'], ['reftodo', 'Link and reference not yet checked by me']];
+  f.innerHTML = opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  f.value = opts[0][0];
+  $('export').style.display = refsMode() ? 'none' : '';
+  placeRef(); idx = 0; build();
+}
+$('nameok').onclick = () => {
+  const n = $('name').value.trim(), task = document.querySelector('input[name=task]:checked')?.value, dir = document.querySelector('input[name=dir]:checked')?.value;
+  if (!n) { $('setupmsg').textContent = 'Please type your name.'; return $('name').focus(); }
+  if (!task) { $('setupmsg').textContent = 'Please choose what you are doing.'; return; }
+  if (task === 'refs' && !dir) { $('setupmsg').textContent = 'Please choose where you start.'; return; }
+  store.name = n; store.task = task; if (dir) store.dir = dir; delete store.states; save();
+  $('namebox').close(); applySetup(); pullTeam();
+};
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.querySelector('input[name=task]')?.focus(); } });
+$('setup').onclick = openSetup;
+$('who').ondblclick = openSetup;
+if (store.name && !store.task) store.task = 'review';  // reviewers from before the setup screen keep the review view
+applySetup();
+flush();
+pullTeam(); setInterval(pullTeam, 60000);
+if (!store.name) openSetup();
+</script>
+</body>
+</html>

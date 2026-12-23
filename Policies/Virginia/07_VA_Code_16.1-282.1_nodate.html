@@ -1,0 +1,502 @@
+    <!-- #region Login -->
+    <!-- #endregion -->
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+	<head id="Head1">
+		    <title>&#167; 16.1-282.1. Permanency planning hearing for children in foster care</title>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+		<link rel="apple-touch-icon" href="./images/favicon-law16.png" sizes="16x16" />
+		<link rel="apple-touch-icon" href="./images/favicon-law32.png" sizes="32x32" />
+        <script src="/Scripts/session.js" type="text/javascript"></script>
+		<link rel="stylesheet" href="/Content/base.css" type="text/css" media="all" />
+		<!--[if lt IE 9 ]><link rel="stylesheet" href="./Content/720_grid.css" type="text/css" /><![endif]-->
+		<link rel="stylesheet" href="/Content/720_grid.css" type="text/css" media="screen and (min-width: 720px)" />
+		<link rel="stylesheet" href="/Content/986_grid.css" type="text/css" media="screen and (min-width: 986px)" />
+		<link rel="stylesheet" href="/Content/1236_grid.css" media="screen and (min-width: 1236px)" />
+		<link rel="stylesheet" href="/Content/font-awesome.min.css" />
+		<link href='https://fonts.googleapis.com/css?family=PT+Sans+Narrow:400,700' rel='stylesheet' type='text/css' />
+		<link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT Serif:r,i,400,700" />
+		
+		<link href='https://fonts.googleapis.com/css?family=Lato:400,700,300,300italic,400italic,700italic' rel='stylesheet' type='text/css' />
+		<link rel="stylesheet" href="/Content/jquery.fancybox.css" type="text/css" media="all" />
+		<link rel="stylesheet" href="/Content/jquery.qtip.min.css" type="text/css" media="all" />
+		
+		<meta name='docid' content='112640' /><meta name='title' content='Title 16.1. Courts Not of Record' /><meta name='COVtitle' content='Title 16.1. Courts Not of Record' /><meta name='subject' content='' /><meta name='subject' content='' />
+
+		<style type="text/css">.fancybox-margin {margin-right: 0px;}</style>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-F6YYKCXH17"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-F6YYKCXH17');
+        </script>
+        <script src="/Scripts/jquery.min.js" type="text/javascript"></script>
+        <script src="/Scripts/jquery-ui.min.js" type="text/javascript"></script>
+        <script type="text/javascript">
+            $('document').ready(function () {
+                $('#print').attr("aria-label", "Print Button");
+                $('#txtsearch-in').attr("aria-label", "Search within the current selection");
+                
+                $("#mobile-menu-toggle").click(function () {
+                    $("#section-menu").toggleClass("open");
+                    $(".mobile-overlay").toggleClass("open");
+                });
+
+                $(".mobile-overlay").click(function () {
+                    $("#section-menu").removeClass("open");
+                    $(".mobile-overlay").removeClass("open");
+                });
+            });
+        </script>
+        <script>
+            $(function () {
+                var searchList = document.getElementById("searchList");
+                if (!searchList.length) {
+                    return;
+                }
+
+                var path = (window.location.pathname || "").toLowerCase();
+                var selectedValue = "all";
+                document.getElementById("searchList").value = "LAW";
+
+                if (path.includes("/admincode")) {
+                    selectedValue = "admin";
+                    document.getElementById("searchBtn").value = "Administrative_Code";
+                } else if (path.includes("/constitution")) {
+                    selectedValue = "constitution";
+                    document.getElementById("searchBtn").value = "Constitution";
+                } else if (path.includes("/vacode")) {
+                    selectedValue = "code";
+                    document.getElementById("searchBtn").value = "Code_of_Virginia";
+                } else if (path.includes("/charters")) {
+                    selectedValue = "charters";
+                    document.getElementById("searchBtn").value = "Charters";
+                } else if (path.includes("/authorities")) {
+                    selectedValue = "authorities";
+                    document.getElementById("searchBtn").value = "Authorities";
+                } else if (path.includes("/compacts")) {
+                    selectedValue = "compacts";
+                    document.getElementById("searchBtn").value = "Compacts";
+                } else if (path.includes("/uncodifiedacts")) {
+                    selectedValue = "uncodified";
+                    document.getElementById("searchBtn").value = "Uncodified_Acts";
+                }
+
+                searchList.querySelectorAll("option").forEach(function(option) {
+                    option.selected = false;
+                });
+                var selectedOption = searchList.querySelector('option[value="' + selectedValue + '"]');
+                if (selectedOption) {
+                    selectedOption.selected = true;
+                }
+            });
+        </script>
+	</head>
+
+<body>
+    <input aria-hidden="true" type="text" style="width:0;height:0;visibility:hidden;position:absolute;left:0;top:0" /> 
+    <input aria-hidden="true" type="password" style="width:0;height:0;visibility:hidden;position:absolute;left:0;top:0" />
+    <input aria-hidden="true" type="hidden" id="hidSignIn" value="0" />
+    
+    
+    <div class="mobile-overlay"></div>
+    <div class="top-bar"></div>
+    <header>
+        <nav>
+            <div class="lis-links-content full">
+                <ul>
+                    <li><a href="https://virginiageneralassembly.gov/">Virginia General Assembly</a> /</li>
+                    <li><a href="https://help.lis.virginia.gov">LIS Learning Center</a> /</li>
+                    <li><a href="https://lis.virginia.gov/privacy">Privacy Policy</a> /</li>
+                    <li><a href="https://lis.virginia.gov">LIS home</a> /</li>
+                    <li><a href="https://lis.virginia.gov/register-account">Register Account</a> /</li>
+                    <li><a href="https://lis.virginia.gov/login">Login</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <div class="grid-wrapper one-and-three halves">
+        
+			<a href="https://lis.virginia.gov" id="logo-link">
+				<img alt="LIS Logo" src="/images/lis_logo.png" /> 
+			</a>
+		
+        <div class="portal-links">
+            <ul>
+                <li>
+                    <a class="txt-blue" href="https://lis.virginia.gov">Session Information</a>
+                </li>
+                <li>
+                    <a class="txt-dark-blue" href="https://lis.virginia.gov/bill-search">Bills & Resolutions</a>
+                </li>
+                <li>
+                    <a class="txt-green" href="https://budget.lis.virginia.gov/default/2025/1">State Budget</a>
+                </li>
+                <li>
+                    <a class="txt-light-green" href="https://law.lis.virginia.gov/">Virginia Law</a>
+                </li>
+                <li>
+                    <a class="txt-orange" href="https://rga.lis.virginia.gov/">Reports to the General Assembly</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="mobile-menu">
+            <i id="mobile-menu-toggle" class="fa fa-bars"></i>
+        </div>
+    </div>
+        
+        
+        <div class="va-law">
+            <div class="grid">
+                <div class="row">
+                    <div class="slot-0-1-2">
+                        <h1><a href="https://law.lis.virginia.gov">Virginia Law</a></h1>
+                    </div>
+                    <div class="slot-3-4-5">
+                        <div class="input-group .search-comp ">
+                            <div class="input-group-btn">
+                                <label for="searchList" class="sr-only">Select Search Type</label>
+                                <select id="searchList" name="searchTypeSelect" class="btn input-sm btn-default dropdown-toggle" aria-label="Select Search Type">
+                                    <option value="all">All</option>
+                                    <option value="code">Code of Virginia</option>
+                                    <option value="admin">Administrative Code</option>
+                                    <option value="constitution">Constitution</option>
+                                    <option value="charters">Charters</option>
+                                    <option value="authorities">Authorities</option>
+                                    <option value="compacts">Compacts</option>
+                                    <option value="uncodified">Uncodified Acts</option>
+                                </select>
+                            </div>
+                            <input aria-label="search input" type="text" id="txtSearch" class="form-control input-sm" placeholder="Search" />
+                            <span class="input-group-btn">
+                                <button aria-label="search button" class="btn btn-sm btn-default" id="searchBtn" type="submit" value="LAW">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <!-- /input-group -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="grid">
+            <!-- #region Variables -->
+<!-- #endregion -->
+<!-- #region Highlights -->
+<!-- #endregion -->
+<!-- #region Build Pages -->
+<!-- #endregion -->
+
+
+<body class="flipcol ">
+	<input type="hidden" id="hidST" />
+	<input type="hidden" id="hidToC" value="1" />
+	<input type="hidden" id="hidID" />
+	<input type="hidden" id="hidNote"/>
+	<input type="hidden" id="hidBiP" value="false" />
+	<input type="hidden" id="hidReport" value="0" />
+	<input type="hidden" id="hidSegments" value="16.1-282.1" />
+    <input type="hidden" id="hidPage" value="vacode" />
+	<div class="grid">
+		<div class="row">
+			<div class="slot-6-7-8">
+				<section id="pageTitle"><h2 class='pg-title'>Code of Virginia</h2></section>
+				<section class="breadcrumbs" id="breadcrumbs"><p><a href='/vacode/'>Table of Contents</a> &raquo; <a href='/vacode/title16.1/'>Title 16.1. Courts Not of Record</a> &raquo; <a href='/vacode/title16.1/chapter11/'>Chapter 11. Juvenile and Domestic Relations District Courts</a>  &raquo; <a href='/vacode/title16.1/chapter11#article9/'>Article 9. Disposition</a>  &raquo; <span class='breadcrumb-inactive'>§ 16.1-282.1. Permanency planning hearing for children in foster care</span></p></section>
+				<section class="content-header-menu" id="menucontainer">
+					<nav class="content-header-menu-left"><ul><li><a title='§ 16.1-282. Foster care review' href='/vacode/title16.1/chapter11/section16.1-282/''><i class='fa fa-long-arrow-left'></i></a> Section <a title='§ 16.1-282.2. Annual foster care review' href='/vacode/title16.1/chapter11/section16.1-282.2/''><i class='fa fa-long-arrow-right'></i></a></li></ul></nav>
+					<a href="#" class="scroll_top" aria-hidden="true"><i class="fa fa-arrow-up"></i></a>
+					<nav class="content-header-menu-middle"><ul><li><span id='printIE' class='printPDF'><a id='A1' onclick='PrintPreview();' title='Print page' href=''><i class='fa fa-print'></i> Print</a></span></li><li><a id='A3' data-section='vacode/16.1-282.1' title='Download PDF' href=''><i class='fa fa-file-text'></i> PDF</a></li><li><a class='fancybox fancybox.iframe' href='/emailForm'><i class='fa fa-envelope'></i> email</a></li></ul></nav>
+							<nav class="content-header-menu-right"></nav>
+
+				</section>
+				<p class="sidenote alert rptCheckbox"><strong>Creating a Report:</strong> Check the sections you'd like to appear in the report, then use the "Create Report" button at the bottom of the page to generate your report. Once the report is generated you'll then have the option to download it as a pdf, print or email the report.</p>
+				<article id="vacode" class="content">
+					<div id="printStuff"><div id='printHeader'>Code of Virginia<br/>Title 16.1. Courts Not of Record<br/>Chapter 11. Juvenile and Domestic Relations District Courts</div><div id='printDate'>12/11/2026</div></div>
+					<span id='va_code' class="content"><!--googleon: index--><h2> <span id='v0'>§ 16.1-282.1</span>. Permanency planning hearing for children in foster care.</h2><section class='body editable' id='edit34768' data-table='CoV' data-field='body'><p>A. In the case of a child who was the subject of a foster care plan filed with the court pursuant to § <a href="/vacode/16.1-281/" data-mce-href='/vacode/16.1-281/'>16.1-281</a>, a permanency planning hearing shall be held within 10 months of the dispositional hearing at which the foster care plan pursuant to § <a href="/vacode/16.1-281/" data-mce-href='/vacode/16.1-281/'>16.1-281</a> was reviewed if the child (a) was placed through an agreement between the parents or guardians and the local board of social services where legal custody remains with the parents or guardians and such agreement has not been dissolved by court order; or (b) is under the legal custody of a local board of social services or a child welfare agency and has not had a petition to terminate parental rights filed on the child's behalf, has not been placed in permanent foster care, or is age 16 or over and the plan for the child is not independent living. The board or child welfare agency shall file a petition for a permanency planning hearing 30 days prior to the date of the permanency planning hearing scheduled by the court. The purpose of this hearing is to establish a permanent goal for the child and either to achieve the permanent goal or to defer such action through the approval of an interim plan for the child.</p><p>To achieve the permanent goal, the petition for a permanency planning hearing shall seek to (i) transfer the custody of the child to his prior family, or dissolve the board's placement agreement and return the child to his prior family; (ii) transfer custody of the child to a relative other than the child's prior family or to fictive kin for the purpose of establishing eligibility for the Federal-Funded Kinship Guardianship Assistance program pursuant to § <a href="/vacode/63.2-1305/" data-mce-href='/vacode/63.2-1305/'>63.2-1305</a> or the State-Funded Kinship Guardianship Assistance program pursuant to § <a href="/vacode/63.2-1306/" data-mce-href='/vacode/63.2-1306/'>63.2-1306</a>, subject to the provisions of subsection A1; (iii) terminate residual parental rights pursuant to § <a href="/vacode/16.1-277.01/" data-mce-href='/vacode/16.1-277.01/'>16.1-277.01</a> or <a href="/vacode/16.1-283/" data-mce-href='/vacode/16.1-283/'>16.1-283</a>; (iv) place a child who is 16 years of age or older in permanent foster care pursuant to § <a href="/vacode/63.2-908/" data-mce-href='/vacode/63.2-908/'>63.2-908</a>; (v) if the child has been admitted to the United States as a refugee or asylee and has attained the age of 16 years or older and the plan is independent living, direct the board or agency to provide the child with services to transition from foster care; or (vi) place a child who is 16 years of age or older in another planned permanent living arrangement in accordance with the provisions of subsection A2. If the child has been in the custody of a local board or child welfare agency for 15 of the most recent 22 months and no petition for termination of parental rights has been filed with the court, the local board or child welfare agency shall state in its petition for a permanency planning hearing (a) the reasons, pursuant to subdivision A 1, 2, or 3 of § <a href="/vacode/63.2-910.2/" data-mce-href='/vacode/63.2-910.2/'>63.2-910.2</a>, why a petition for termination of parental rights has not been filed and (b) the reasonable efforts made regarding reunification or transfer of custody to a relative and the timeline of such efforts. In cases in which a foster care plan approved prior to July 1, 2011, includes independent living as the goal for a child who is not admitted to the United States as an asylee or refugee, the petition shall direct the board or agency to provide the child with services to transition from foster care.</p><p>For approval of an interim plan, the petition for a permanency planning hearing shall seek to continue custody with the board or agency, or continue placement with the board through a parental agreement; or transfer custody to the board or child welfare agency from the parents or guardian of a child who has been in foster care through an agreement where the parents or guardian retains custody.</p><p>Upon receipt of the petition, if a permanency planning hearing has not already been scheduled, the court shall schedule such a hearing to be held within 30 days. The permanency planning hearing shall be held within 10 months of the dispositional hearing at which the foster care plan was reviewed pursuant to § <a href="/vacode/16.1-281/" data-mce-href='/vacode/16.1-281/'>16.1-281</a>. The provisions of subsection B of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> shall apply to this petition. The procedures of subsection C of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> and the provisions of subsection G of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> shall apply to the scheduling and notice of proceedings under this section.</p><p>A1. The following requirements shall apply to the transfer of custody of the child to a relative other than the child's prior family or to fictive kin for the purpose of establishing eligibility for the Federal-Funded Kinship Guardianship Assistance program pursuant to § <a href="/vacode/63.2-1305/" data-mce-href='/vacode/63.2-1305/'>63.2-1305</a> or the State-Funded Kinship Guardianship Assistance program pursuant to § <a href="/vacode/63.2-1306/" data-mce-href='/vacode/63.2-1306/'>63.2-1306</a> in accordance with the provisions of clause (ii) of subsection A. Any order transferring custody of the child to a relative other than the child's prior family shall be entered only upon a finding, based upon a preponderance of the evidence, that the relative is one who, after an investigation as directed by the court, (i) is found by the court to be willing and qualified to receive and care for the child; (ii) is willing to have a positive, continuous relationship with the child; (iii) is committed to providing a permanent, suitable home for the child; and (iv) is willing and has the ability to protect the child from abuse and neglect; and the order shall so state. The court's order transferring custody to a relative should further provide, as appropriate, for any terms or conditions which would promote the child's interest and welfare.</p><p>A2. The following requirements shall apply to the selection and approval of placement in another planned permanent living arrangement as the permanent goal for the child in accordance with clause (vi) of subsection A:</p><p>1. The board or child welfare agency shall petition for alternative (vi) of subsection A only if the child has a severe and chronic emotional, physical or neurological disabling condition for which the child requires long-term residential treatment; and the board or child welfare agency has thoroughly investigated the feasibility of the alternatives listed in clauses (i) through (v) of subsection A and determined that none of those alternatives is in the best interests of the child. In a foster care plan filed with the petition pursuant to this section, the board or agency shall document the following: (i) the investigation conducted of the placement alternatives listed in clauses (i) through (v) of subsection A and why each of these is not currently in the best interest of the child; (ii) at least one compelling reason why none of the alternatives listed in clauses (i) through (v) is achievable for the child at the time placement in another planned permanent living arrangement is selected as the permanent goal for the child; (iii) the identity of the long-term residential treatment service provider; (iv) the nature of the child's disability; (v) the anticipated length of time required for the child's treatment; and (vi) the status of the child's eligibility for admission and long-term treatment. The court shall ensure that the local department has documentation of the intensive, ongoing, and, as of the date of the hearing, unsuccessful efforts made to return the child home or secure a placement for the child with a fit and willing relative, including adult siblings, or an adoptive parent, including through efforts that utilize search technology, including social media, to find the child's biological family members. The court shall ask the child about the child's desired permanency outcome and make a judicial determination, accompanied by an explanation of the reasons that the alternatives listed in clauses (i) through (iii) of subsection A continue to not be in the best interest of the child.</p><p>2. Before approving alternative (vi) of subsection A as the plan for the child, the court shall find (i) that the child has a severe and chronic emotional, physical or neurological disabling condition; (ii) that the child requires long-term residential treatment for the disabling condition; and (iii) that none of the alternatives listed in clauses (i) through (v) of subsection A is achievable for the child at the time placement in another planned permanent living arrangement is approved as the permanent goal for the child. If the board or agency petitions for alternative (vi), alternative (vi) may be approved by the court for a period of six months at a time.</p><p>3. At the conclusion of the permanency planning hearing, if alternative (vi) of subsection A is the permanent plan, the court shall schedule a hearing to be held within six months to review the child's placement in another planned permanent living arrangement in accordance with subdivision A2 4. All parties present at the hearing at which clause (vi) of subsection A is approved as the permanent plan for the child shall be given notice of the date scheduled for the foster care review hearing. Parties not present shall be summoned to appear as provided in § <a href="/vacode/16.1-263/" data-mce-href='/vacode/16.1-263/'>16.1-263</a>. Otherwise, this subsection A2 shall govern the scheduling and notice for such hearings.</p><p>4. The court shall review a foster care plan for any child who is placed in another planned permanent living arrangement every six months from the date of the permanency planning hearing held pursuant to this subsection, so long as the child remains in the legal custody of the board or child welfare agency. The board or child welfare agency shall file such petitions for review pursuant to the provisions of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> and shall, in addition, include in the petition the information required by subdivision A2 1. The petition for foster care review shall be filed no later than 30 days prior to the hearing scheduled in accordance with subdivision A2 3. At the conclusion of the foster care review hearing, if alternative (vi) of subsection A remains the permanent plan, the court shall enter an order that states whether reasonable efforts have been made to place the child in a timely manner in accordance with the permanency plan and to monitor the child's status in another planned permanent living arrangement.</p><p>However, if at any time during the six-month approval periods permitted by this subsection, a determination is made by treatment providers that the child's need for long-term residential treatment for the child's disabling condition is eliminated, the board or agency shall immediately begin to plan for post-discharge services and shall, within 30 days of making such a determination, file a petition for a permanency planning hearing pursuant to subsection A. Upon receipt of the petition, the court shall schedule a permanency planning hearing to be held within 30 days. The provisions of subsection B of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> shall apply to this petition. The procedures of subsection C of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> and the provisions of subsection G of § <a href="/vacode/16.1-282/" data-mce-href='/vacode/16.1-282/'>16.1-282</a> shall apply to proceedings under this section.</p><p>A3. The following requirements shall apply to the selection and approval of permanent foster care pursuant to clause (iv) of subsection A:</p><p>1. The court shall ensure that the local department has documentation of the intensive, ongoing, and, as of the date of the hearing, unsuccessful efforts made to return the child home or secure a placement for the child with a fit and willing relative, including adult siblings, or an adoptive parent, including through efforts that utilize search technology, including social media, to find the child's biological family members.</p><p>2. The court shall ask the child about the child's desired permanency outcome and make a judicial determination, accompanied by an explanation of the reasons that the alternatives listed in clauses (i) through (iii) of subsection A continue to not be in the best interest of the child.</p><p>B. The following requirements shall apply to the selection and approval of an interim plan for the child in accordance with subsection A:</p><p>1. The board or child welfare agency shall petition for approval of an interim plan only if the board or child welfare agency has thoroughly investigated the feasibility of the alternatives listed in clauses (i) through (v) of subsection A and determined that none of those alternatives is in the best interest of the child. If the board or agency petitions for approval of an interim plan, such plan may be approved by the court for a maximum period of six months. The board or agency shall also file a foster care plan that (i) identifies a permanent goal for the child that corresponds with one of the alternatives specified in clauses (i) through (v) of subsection A; (ii) includes provisions for accomplishing the permanent goal within six months; and (iii) summarizes the investigation conducted of the alternatives listed in clauses (i) through (v) of subsection A and why achieving each of these is not in the best interest of the child at this time. The foster care plan shall describe the child's placement, including the in-state and out-of-state placement options and whether the child's placement is in state or out of state. If the child's placement is out of state, the foster care plan shall provide the reason why the out-of-state placement is appropriate and in the best interests of the child.</p><p>2. Before approving an interim plan for the child, the court shall find:</p><p>a. When returning home remains the plan for the child, that the parent has made marked progress toward reunification with the child, the parent has maintained a close and positive relationship with the child, and the child is likely to return home within the near future, although it is premature to set an exact date for return at the time of this hearing; or</p><p>b. When returning home is not the plan for the child, that marked progress is being made to achieve the permanent goal identified by the board or child welfare agency and that it is premature to set an exact date for accomplishing the goal at the time of this hearing. The court shall consider the in-state and out-of-state placement options, and if the child has been placed out of state, determine whether the out-of-state placement is appropriate and in the best interests of the child.</p><p>3. Upon approval of an interim plan, the court shall schedule a hearing to be held within six months to determine that the permanent goal is accomplished and to enter an order consistent with alternative (i), (ii), (iii), (iv), or (v) of subsection A. All parties present at the initial permanency planning hearing shall be given notice of the date scheduled for the second permanency planning hearing. Parties not present shall be summoned to appear as provided in § <a href="/vacode/16.1-263/" data-mce-href='/vacode/16.1-263/'>16.1-263</a>. Otherwise, subsection A shall govern the scheduling and notice for such hearings.</p><p>C. In each permanency planning hearing and in any hearing regarding the transition of the child from foster care to independent living, the court shall consult with the child in an age-appropriate manner regarding the proposed permanency plan or transition plan for the child, unless the court finds that such consultation is not in the best interests of the child.</p><p>D. In cases in which a child is placed by the local board of social services or a licensed child-placing agency in a qualified residential treatment program as defined in § <a href="/vacode/16.1-228/" data-mce-href='/vacode/16.1-228/'>16.1-228</a>, the provisions of subsection E of § <a href="/vacode/16.1-281/" data-mce-href='/vacode/16.1-281/'>16.1-281</a> shall apply to any hearing held pursuant to this section.</p><p>E. At the conclusion of the permanency planning hearing held pursuant to this section, whether action is taken or deferred to achieve the permanent goal for the child, the court shall enter an order that states whether reasonable efforts have been made to reunite the child with the child's prior family, if returning home is the permanent goal for the child; or whether reasonable efforts have been made to achieve the permanent goal identified by the board or agency, if the goal is other than returning the child home.</p><p>In making this determination, the court shall give consideration to whether the board or agency has placed the child in a timely manner in accordance with the foster care plan and completed the steps necessary to finalize the permanent placement of the child.</p><p>1997, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?971+ful+CHAP0790'>790</a>; 1998, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?981+ful+CHAP0550'>550</a>; 1999, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?991+ful+CHAP0889'>889</a>; 2000, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?001+ful+CHAP0385'>385</a>; 2002, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?021+ful+CHAP0512'>512</a>; 2008, cc. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?081+ful+CHAP0475'>475</a>, <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?081+ful+CHAP0483'>483</a>, <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?081+ful+CHAP0678'>678</a>; 2011, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?111+ful+CHAP0730'>730</a>; 2013, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?131+ful+CHAP0130'>130</a>; 2016, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?161+ful+CHAP0631'>631</a>; 2017, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?171+ful+CHAP0190'>190</a>; 2019, cc. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?191+ful+CHAP0282'>282</a>, <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?191+ful+CHAP0688'>688</a>; 2020, cc. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?201+ful+CHAP0224'>224</a>, <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?201+ful+CHAP0366'>366</a>, <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?201+ful+CHAP0934'>934</a>; 2021, Sp. Sess. I, c. <a href='http://LegacyLIS.virginia.gov/cgi-bin/legp604.exe?212+ful+CHAP0254'>254</a>.</p></section><input type='hidden' class='dataType' id='dataTable' value='CoV'/><input type='hidden' class='dataType' id='dataMember' value='id'/><input type='hidden' class='dataType' id='dataField' value='body'/><!--googleoff: index--></span>
+
+
+
+				</article>
+				<div id="HistoryNote"><p class='sidenote'>The chapters of the acts of assembly referenced in the historical citation at the end of this section may not constitute a comprehensive list of such chapters and may exclude chapters whose provisions have expired.</p></div>
+						<nav class="content-footer-menu"><ul><li><a title='§ 16.1-282. Foster care review' href='/vacode/title16.1/chapter11/section16.1-282/''><i class='fa fa-long-arrow-left'></i></a> Section <a title='§ 16.1-282.2. Annual foster care review' href='/vacode/title16.1/chapter11/section16.1-282.2/''><i class='fa fa-long-arrow-right'></i></a></li></ul></nav>
+
+			</div>
+			<div class="slot-9">
+				<nav id="section-menu">
+					<ul class="section-header-menu">
+						<li class="selected" aria-label="Currently selected page">
+							<a href="/vacode">Code of Virginia</a>
+						</li>
+						<li class="sub-menu">
+							<a href="/vacodepopularnames">Popular Names</a>
+						</li>
+						<li id="covUpdates" class="sub-menu">
+							<a  href='/vacodeupdates/'>2026 Updates</a>
+						</li>
+						<li id='search-box' class="sub-menu">
+							<label class="form-title" for="search-text">Section Look Up</label>
+						
+						
+							<div action='/search' id='search-form' method='get' target='_top'>
+								<input aria-label="Section look up input" title="Section look up input" type="text" id='search-text' name='q' placeholder='ex.  2.2-4007.01' readonly onfocus="if (this.hasAttribute('readonly')) {this.removeAttribute('readonly'); this.blur(); this.focus(); }"/>
+								<button aria-label="Section look up button" title="Section look up button" id='search-button' type='submit'>Go</button>
+							</div>
+						</li>
+						<li>
+							<a href="/admincode">Administrative Code</a>
+						</li>
+						<li>
+							<a href="/constitution">Constitution of Virginia</a>
+						</li>
+						<li>
+							<a href="/charters">Charters</a>
+						</li>
+						<li>
+							<a href="/authorities">Authorities</a>
+						</li>
+						<li>
+							<a href="/compacts">Compacts</a>
+						</li>
+						<li>
+							<a href="/uncodifiedacts">Uncodified Acts</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</div>
+    <script type="text/javascript">var siteurl = 'https://law.lis.virginia.gov';</script>
+	<script src="/Scripts/jquery.min.js" type="text/javascript"></script>
+	<script src="/Scripts/responsive.js" type="text/javascript"></script>
+	<script src="/Scripts/modernizer.js" type="text/javascript" charset="utf-8"></script>
+	<script src="/Scripts/bootstrap.min.js" type="text/javascript" charset="utf-8"></script>
+	<script src="/Scripts/jquery.fancybox.js" type="text/javascript" charset="utf-8"></script>
+	<script src="/Scripts/fancybox/jquery.easing-1.3.pack.js" type="text/javascript"></script>
+	<script src="/Scripts/fancybox/jquery.mousewheel-3.0.4.pack.js" type="text/javascript"></script>
+	<script src="/Scripts/jquery.floatThead.min.js" type="text/javascript"></script>
+	<script src="/Scripts/printThisCoV.js" type="text/javascript"></script>
+    <script src="/Scripts/jquery.cookie.js" type="text/javascript"></script>
+	<script src="/Scripts/search.js" type="text/javascript"></script>
+	<script src="/Scripts/searchCoV.js" type="text/javascript"></script>
+	<script src="/Scripts/isFontFaceSupported.js" type="text/javascript"></script>
+	<script src="/Scripts/jquery.qtip.js" type="text/javascript"></script>
+	
+	<link rel="stylesheet" href="/Content/msgBoxLight.css" />
+	<script src="/Scripts/jquery.msgBox.js" type="text/javascript" charset="utf-8"></script>
+	<script src="/Scripts/tinymce/tinymce.min.js" type="text/javascript" charset="utf-8"></script>
+	<script src="/Scripts/edit.js" type="text/javascript"></script>
+	<script src="/Scripts/CoVInit.js" type="text/javascript"></script>
+	
+	<script src="/Scripts/report.js" type="text/javascript"></script>
+	<script src="/Scripts/default.js" type="text/javascript"></script>
+	<script src="/Scripts/pdf.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		    $('document').ready(function () {
+		        $('#print').click(function () {
+		            $("#vacode").printThis();
+		            return (false);
+		        });
+
+		        var val = parseInt($.browser.version);
+		        if ($.browser.msie || (val > 7 && val <= 11)) {
+		            //stuff here (like adding an IE10 class to the body or html tag
+		            $(".input-sm").css("margin-top", "1px");
+		        }
+
+		        $('a.fancybox').fancybox({
+		            type: "iframe",
+		            'width': 650,
+		            'height': 520
+		        });
+
+		        $("a.single_image").fancybox({
+		            type: "iframe",
+		            'width': 650,
+		            'height': 720
+		        });
+
+		        $('.fancybox').attr('href', "/emailForm?parent=vacode/" + $('#hidSegments').val());
+
+		        $('.hdr-read-text a').fancybox({
+		            type: "iframe",
+		            'width': 650,
+		            'height': 701,
+		            'autoDimensions': false,
+		            'autoSize': false,
+		            afterClose: function (event, ui) {
+		                //parent.document.getElementById("hidBiP").value = "false";
+		                parent.$("#hidBiP").val("false");
+		            }
+		        });
+
+		        var _hidVal = $('#hidBiP').val();
+		        if (_hidVal == 'true') {
+		            $('.hdr-read-text a').click();
+		        }
+
+		        if (isFontFaceSupported() == false) {
+		            $('.fa').iconfontFallback();
+		        }
+
+		        $('p.hdr-read-text a').qtip({
+		            content: 'Bills currently before the General Assembly',
+		            style: {
+		                textAlign: 'center',
+		                tip: true,
+		                classes: 'qtip-rounded qtip-shadow',
+		            },
+		            position: {
+		                my: 'top center',
+		                at: 'bottom center'
+		            }
+		        });
+
+				$('#reportClick').attr("aria-label", "Create a report based on the current selection");
+				$('.number-descrip-list > dt > input').each(function () {
+					$(this).attr('aria-label', $(this).attr("id") + " checkbox");
+		    	});
+				$('.parentCheck').attr('aria-label', "Select all children in selection checkbox")
+				$('.va-law-footer').attr('style', "padding-top: 20px;");
+				$('.reportClick.rptCheckbox').attr('aria-label', "Cancel Report");
+				$('.reportClick.rptCheckbox').attr('name', "Cancel Report");
+				$('.fancybox-iframe').attr('title', "Email form" );
+
+			});
+
+		    function PrintPreview() {
+		        $('table').floatThead('reflow');
+		        $('table').floatThead('reflow');
+		        printWindow = window.open("", "", "location=1,status=1,scrollbars=1,width=650,height=600");
+		        printWindow.document.write('<!DOCTYPE html><html><head>');
+		        printWindow.document.write('<link rel="stylesheet" href="./css/base.css" type="text/css" media="all" />');
+		        printWindow.document.write('<link rel="stylesheet" href="./css/720_grid.css" type="text/css" media="all" />');
+		        printWindow.document.write('<style type="text/css">@media print{.no-print, .no-print *{display: none !important;}h6{display:none !important;}#printPages{display:none !important;}}#printDate {display:none !important;}</style>');
+		        printWindow.document.write('<style type="text/css">#printHeader{display:block;font-size:1em;line-height:1.3em;text-align:left;margin-bottom:.8em;}</style>');
+
+		        printWindow.document.write('<style type="text/css">body{color:#444;font-family:"PT Serif",Georgia,serif;line-height:1.3em;font-size: .95em;}h2{margin:0 0 .1em 0;font-weight:normal;line-height:1.2em;font-size:1.4em;letter-spacing:.01em;padding:0 .35em 0 0.25em;}');
+		        printWindow.document.write('.hdr-read-text,.read-text,.rptCheckbox{display:none;}ul .outline{margin-bottom:1em;}ul{list-style:none;}.outline ul{margin-left:1em;}a, a:link{color:#1a73ae;text-decoration:none;}');
+		        printWindow.document.write('b{margin:0;padding:0;border:0;font-size:100%;vertical-align:baseline;}.number-descrip-list{line-height:1.55em;margin-bottom:1em;height:auto;}');
+		        printWindow.document.write('.number-descrip-list dt {clear: left;float: left;display: table-cell;font-weight: bold;width: 6.75em;}.number-descrip-list dd {padding-bottom: .125em;display: table-cell;}');
+		        printWindow.document.write('.number-descrip-list-outline{margin-left:1em;line-height:1.55em;}.number-descrip-list-outline dt{width:7em;font-weight:bold;}');
+		        printWindow.document.write('.number-descrip-list-outline dd{display:table-cell;padding-bottom:0;}</style>');
+
+		        printWindow.document.write('<style type="text/css">h6 {font-family: "Lato", Helvetica, Arial, sans-serif;font-size: 14px;border-bottom: 1px solid #ddd;padding-bottom: 15px;}');
+		        printWindow.document.write('table{border-collapse: collapse;border-spacing: 0;margin-bottom: 15px;}.printButtons {width: 100%;text-align: right;position: absolute;right: 10px;top: 28px;}</style>');
+		        printWindow.document.write('<style>#printPages{position:absolute;left: 120px;top: 30px;}.hiddenTable {display: none !important;}</style>');
+
+		        printWindow.document.write('</head><body>');
+		        printWindow.document.write('<h6>Print Preview</h6><span id="printPages"></span>')
+		        printWindow.document.write('<div class="printButtons">');
+
+		        //Print and cancel button
+		        printWindow.document.write('<input type="button" id="btnPrint" value="Print" class="no-print" onclick="window.print();window.onfocus=function(){window.close();}" />');
+		        printWindow.document.write('<input type="button" id="btnCancel" value="Cancel" class="no-print" onclick="window.close()" />');
+
+		        printWindow.document.write('</div>');
+
+		        //You can include any data this way.
+		        var _page = '<div id="va_code" class="va_code">' + $('#printStuff').html() + $('#va_code').html() + '</div>';
+		        printWindow.document.write(_page);
+		        printWindow.document.write('<scr' + 'ipt type="text/javascript">var divHeight;var obj = document.getElementById("va_code");if(obj.offsetHeight){divHeight=obj.offsetHeight;}else if(obj.style.pixelHeight){divHeight=obj.style.pixelHeight;}document.getElementById("printPages").innerHTML="Approximate Number of Pages: " + Math.ceil(divHeight / 850);</sc' + 'ript>');
+		        printWindow.document.write('</body></html>');
+		        printWindow.document.close();
+		        printWindow.focus();
+		    }
+	</script>
+	<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+
+</body>
+        </div>
+        
+        
+            <div class="va-law-footer" id="valawfooter">
+                <div class="grid">
+                    <div class="row">
+                        <div class="slot-6 foot-callout">
+                            <h4><i class="fa fa-book"></i> Virginia Law Library</h4>
+                            
+                            <p>The Code of Virginia, Constitution of Virginia, Charters, Authorities, Compacts and Uncodified Acts are available in both PDF and CSV formats. <a aria-label="Virginia Law Library" class="more" href="/law-library"><i class="fa fa-arrow-circle-right"></i></a></p>
+                        </div>
+                        <div class="slot-7 foot-callout">
+                            <h4><i class="fa fa-question-circle"></i> Helpful Resources</h4>
+                            <ul>
+                                <li><a href="http://codecommission.dls.virginia.gov/">Virginia Code Commission</a></li>
+                                <li><a href="http://register.dls.virginia.gov/">Virginia Register of Regulations</a></li>
+                                <li><a href="https://www.archives.gov/exhibits/charters/constitution_transcript.html">U.S. Constitution</a></li>
+                            </ul>
+                        </div>
+                        <div class="slot-8 foot-callout">
+                            <h4 href="/developers"><i class="fa fa-wrench"></i> For Developers</h4>
+                            <p>The Virginia Law website data is available via a web service. <a aria-label="For Developers" class="more" href="/developers"><i class="fa fa-arrow-circle-right"></i></a></p>
+                        </div>
+                        <div class="slot-9 foot-callout">
+                            
+                            
+                            <div style="height: 4px;"></div>
+                            <img id="ga-seal" src="/images/ga_seal_lis.png" alt="virginia general assembly seal" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="footer">
+            <nav class="footer-links" style="line-height: 1.4;">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div aria-hidden="true" id='generic_login_div' style="display:none;z-index:9999;padding:10px;" class="corners dropshadow">
+                            <h3>Sign In</h3>
+                            <div class='form-row'>
+                                <label id='lblusername' for='username'>Username:&nbsp; </label>
+                                <input type='text' class="user" name='username' placeholder="Username" id='username' />
+                                <label id="userError"></label>
+                            </div>
+                            <div class='form-row'>
+                                <label id='lblpassword' for='password'>Password:&nbsp; </label>
+                                <input type='password' class="pass" name='password' placeholder="Password" id='password' />
+                                <label id="passError"></label>
+                            </div>
+                            <div class='submit-row'>
+                                <input type='button' id="btnLogin" class="button" value='Login' />
+                                <a onclick='hideLogin()' class="hover">Cancel</a>
+                            </div>
+                        </div>
+                        <div id="dialog-modal" style="display:none;"></div>
+                        <span class="col-xs-12 text-center">
+                            <ul>
+                                <li><a href="https://lis.virginia.gov">LIS Home</a></li>
+                                <li><a id="aLIAB" href="https://lis.virginia.gov/register-account">Lobbyist-in-a-Box</a></li>
+                                <li><a href="https://lis.virginia.gov/privacy">Privacy Policy</a></li>
+                                
+                            </ul>
+                            <p>
+                                © Copyright Commonwealth of Virginia,
+                                <script>document.write(new Date().getFullYear())</script>. All rights reserved. Site developed by the <a href="http://dlas.virginia.gov">Division of Legislative Automated Systems (DLAS)</a>.
+                                <a aria-hidden="true" href="" id="signin" onclick="showLogin();return false;">Sign In</a>
+                                
+                            </p>
+                        </span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+</body>
+</html>
+
+<!--[if lt IE 10 ]><script async src="<%: FriendlyUrl.Href("~/Scripts/placeHolder.js" type="text/javascript"></script><![endif]-->
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="~/Scripts/html5shiv.js"></script>
+<script src="~/Scripts/respond.js"></script>
+<![endif]-->
+
+<script src="/Scripts/SwitchMode.js" type="text/javascript"></script>
